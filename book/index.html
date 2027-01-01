@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ar"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="فصول الروح، كتاب أحمد سعيد العلوي. اقرأه كاملًا مجانًا.">
+<meta property="og:title" content="فصول الروح">
+<meta property="og:description" content="كتاب أحمد سعيد العلوي. اقرأه كاملًا مجانًا.">
+<meta property="og:image" content="https://ahmed-alalawi.github.io/og.jpg">
+<style>html,body{margin:0}*{box-sizing:border-box}[hidden]{display:none!important}</style>
+<title>كتاب فصول الروح</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
+<style>
+/* Layout: a dark reading desk; an open book in the middle, controls on the edges.
+   Palette: walnut-black desk, parchment ink, one brass accent. Single committed look. */
+:root {
+  --bg: #1a1714;
+  --bg-2: #28221c;
+  --ink: #f2e9d8;
+  --muted: #b3a690;
+  --brass: #d8b46a;
+  --line: rgba(242, 233, 216, .16);
+  --chip: rgba(242, 233, 216, .08);
+  --font-ui: "Amiri", "Noto Naskh Arabic", "Traditional Arabic", serif;
+  --font-title: "Aref Ruqaa", "Amiri", serif;
+  color-scheme: dark;
+}
+html, body { height: 100%; }
+#app { height: 100vh; height: 100dvh; max-height: 100%; }
+body {
+  background: var(--bg);
+  background-image: radial-gradient(ellipse at 50% 42%, var(--bg-2) 0%, var(--bg) 68%);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 17px;
+  overflow: hidden;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+#app { height: 100%; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: nowrap; padding-block: 10px 2px; min-height: 48px; flex: none; }
+.brand { font-family: var(--font-title); font-size: 26px; color: var(--brass); line-height: 1.3; }
+.tools { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; flex: none; }
+.brand { white-space: nowrap; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--chip); }
+.seg button { font: inherit; font-size: 15px; color: var(--muted); background: none; border: 0; padding: 4px 13px; border-radius: 999px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--brass); color: #2a2013; }
+.chip { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 34px; color: var(--ink); background: var(--chip); border: 1px solid var(--line); border-radius: 999px; padding: 0; cursor: pointer; }
+.chip svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+button:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+.stage { flex: 1; min-height: 0; position: relative; display: flex; align-items: center; justify-content: center; perspective: 2600px; cursor: pointer; touch-action: none; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+.book { position: relative; transform-style: preserve-3d; transition: transform .85s cubic-bezier(.45, .05, .25, 1); }
+.book::before { content: ""; position: absolute; left: 2%; right: 2%; bottom: -3%; height: 6%; background: radial-gradient(ellipse at center, rgba(0,0,0,.55), transparent 70%); filter: blur(6px); transform: translateZ(-1px); }
+.sheet { position: absolute; top: 0; left: 0; transform-origin: right center; transform-style: preserve-3d; transition: transform .85s cubic-bezier(.45, .05, .25, 1); }
+.sheet.flipped { transform: rotateY(180deg); }
+.sheet.gone { visibility: hidden; }
+.face { position: absolute; inset: 0; -webkit-transform-style: flat; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: #f6eedc; overflow: hidden; border-radius: 2px 5px 5px 2px; box-shadow: 0 1px 6px rgba(0, 0, 0, .28); }
+.face img { width: 100%; height: 100%; display: block; object-fit: cover; pointer-events: none; -webkit-user-drag: none; }
+.face::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to left, rgba(40, 24, 8, .34), rgba(40, 24, 8, 0) 13%); }
+.face.back { transform: rotateY(180deg); border-radius: 5px 2px 2px 5px; }
+.face.back::after { background: linear-gradient(to right, rgba(40, 24, 8, .34), rgba(40, 24, 8, 0) 13%); }
+.foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-block: 4px 12px; }
+.nav { display: inline-flex; align-items: center; gap: 8px; font: inherit; font-size: 17px; color: var(--ink); background: var(--chip); border: 1px solid var(--line); border-radius: 999px; padding: 7px 18px; cursor: pointer; }
+.nav:disabled { opacity: .35; cursor: default; }
+.nav svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.where { color: var(--muted); font-size: 16px; text-align: center; min-width: 0; }
+.where b { color: var(--ink); font-weight: 700; }
+.toc { position: absolute; top: 48px; inset-inline-start: 0; z-index: 2000; width: min(300px, 100%); max-height: 70%; overflow: auto; background: #231e19; border: 1px solid var(--line); border-radius: 12px; padding: 8px; box-shadow: 0 12px 40px rgba(0, 0, 0, .55); }
+.toc { touch-action: pan-y; }
+.sheet.far { display: none; }
+.book.flat, .book.flat .sheet { transform-style: flat; -webkit-transform-style: flat; }
+.book.flat .sheet { transform-origin: center; transition: transform .42s ease, opacity .42s ease; }
+.book.flat .sheet.flipped { transform: translateX(34%); opacity: 0; }
+.book.flat .face { backface-visibility: visible; -webkit-backface-visibility: visible; border-radius: 4px; }
+html, body { overscroll-behavior: none; }
+.toc button { display: flex; width: 100%; justify-content: space-between; gap: 12px; font: inherit; font-size: 17px; text-align: start; color: var(--ink); background: none; border: 0; padding: 8px 12px; border-radius: 8px; cursor: pointer; }
+.toc button:hover { background: var(--chip); }
+.toc span { color: var(--muted); font-variant-numeric: tabular-nums; }
+.hint { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; transition: opacity .6s; }
+@media (max-width: 560px) { #fs-btn { display: none; } .brand { font-size: 21px; } .seg button { padding: 4px 10px; font-size: 14px; } .nav { padding: 7px 14px; } }
+@media (prefers-reduced-motion: reduce) { .book, .sheet { transition-duration: .01s !important; } }
+.home{color:inherit;text-decoration:none}
+</style></head><body>
+<div id="app" dir="rtl">
+  <div class="bar">
+    <a class="chip home" id="home" href="../" aria-label="رجوع لصفحة أحمد" title="رجوع"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><div class="brand" style="margin-inline-end:auto">فصول الروح</div>
+    <div class="tools">
+      <button id="toc-btn" class="chip" type="button" aria-expanded="false" aria-label="الفهرس" title="الفهرس"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+      <button id="fs-btn" class="chip" type="button" aria-label="ملء الشاشة" title="ملء الشاشة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    </div>
+  </div>
+  <div class="stage" id="stage" aria-label="الكتاب">
+    <div class="book" id="book"></div>
+    <div class="toc" id="toc" hidden></div>
+  </div>
+  <div class="foot">
+    <button id="prev" class="nav" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>السابق
+    </button>
+    <div class="where"><div id="where"></div><span class="hint" id="hint">اسحب نحو اليمين أو اضغط يسارًا للتقليب</span></div>
+    <button id="next" class="nav" type="button">التالي
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+(function () {
+  var CHAPTERS = [["الغلاف", 1], ["الإهداء", 2], ["مقدمة المؤلف", 3], ["المحتويات", 4], ["الباب الأول: مشاعر الروح", 5], ["الباب الثاني: محطات الحنين", 12], ["الباب الثالث: تأملات ذاتية", 20], ["الباب الرابع: أوراق متناثرة", 24], ["الباب الخامس: نحو الأمل والبدايات", 29], ["الباب السادس: همسات عابرة", 36], ["الخاتمة", 38]];
+  var TOTAL = 38, RATIO = 420 / 594.96;
+  var $ = function (id) { return document.getElementById(id); };
+  var stage = $("stage"), book = $("book");
+  var ver = "2026", mode = "", cur = 0, sheets = [], pw = 0, ph = 0, settleT = 0;
+
+  function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function save(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function ar(n) { return String(n).replace(/\d/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[d]; }); }
+  function src(p) { return "pages/" + (p < 10 ? "0" : "") + p + ".jpg"; }
+
+  var lastW = 0, lastH = 0;
+  function wantMode() {
+    var w = stage.clientWidth, h = stage.clientHeight;
+    if (w >= 760 && w / h >= 1.1) return "double";
+    if (w < 680 || w / h < 0.95) return "single";
+    return mode || "single";
+  }
+  function size() {
+    var w = stage.clientWidth, h = stage.clientHeight;
+    if (mode === "double") pw = Math.min(w / 2 - 6, (h - 14) * RATIO);
+    else pw = Math.min(w - 4, (h - 10) * RATIO);
+    pw = Math.max(120, Math.floor(pw)); ph = Math.floor(pw / RATIO);
+    lastW = w; lastH = h;
+    stage.style.perspective = mode === "double" ? Math.round(pw * 3.4) + "px" : "none";
+    book.style.width = (mode === "double" ? pw * 2 : pw) + "px";
+    book.style.height = ph + "px";
+    sheets.forEach(function (s) { s.el.style.width = pw + "px"; s.el.style.height = ph + "px"; });
+  }
+  function face(cls, p) {
+    var d = document.createElement("div"); d.className = "face " + cls;
+    var im = new Image(); im.alt = "صفحة " + ar(p); im.decoding = "async"; im.draggable = false;
+    im.dataset.p = p; im.src = src(p); d.appendChild(im); return d;
+  }
+  function build() {
+    book.textContent = ""; sheets = [];
+    book.classList.toggle("flat", mode === "single");
+    var n = mode === "double" ? TOTAL / 2 : TOTAL;
+    for (var i = 0; i < n; i++) {
+      var el = document.createElement("div"); el.className = "sheet";
+      if (mode === "double") { el.appendChild(face("front", 2 * i + 1)); el.appendChild(face("back", 2 * i + 2)); }
+      else el.appendChild(face("front", i + 1));
+      book.appendChild(el); sheets.push({ el: el, flipped: false });
+    }
+    size();
+  }
+  function maxCur() { return sheets.length; }
+  function finalZ(i) { return sheets[i].flipped ? i + 1 : sheets.length - i; }
+
+  function apply(target, instant) {
+    target = Math.max(0, Math.min(maxCur() - (mode === "single" ? 1 : 0), target));
+    if (Math.abs(target - cur) > 3) instant = true;
+    var changed = [];
+    sheets.forEach(function (s, i) {
+      var want = i < target;
+      if (want !== s.flipped) changed.push(i);
+    });
+    var forward = target > cur;
+    changed.sort(function (a, b) { return forward ? a - b : b - a; });
+    changed.forEach(function (i, k) {
+      var s = sheets[i];
+      s.el.style.transitionDelay = instant ? "0s" : Math.min(k * 0.07, 0.7) + "s";
+      s.el.style.transitionDuration = instant ? "0s" : "";
+      s.el.style.zIndex = 1000 + (forward ? i : sheets.length - i);
+      if (!(i < target)) s.el.classList.remove("gone");
+      s.flipped = i < target;
+    });
+    if (changed.length) { void book.offsetWidth; }
+    sheets.forEach(function (s, i) { s.el.classList.toggle("flipped", s.flipped); });
+    cur = target;
+    sheets.forEach(function (s, i) { s.el.classList.toggle("far", i < target - 3 || i > target + 3); });
+    shift(instant); label();
+    clearTimeout(settleT);
+    settleT = setTimeout(settle, instant ? 20 : 1300);
+    save("fr-cur-" + ver, String(pageOf(cur)));
+  }
+  function settle() {
+    sheets.forEach(function (s, i) {
+      s.el.style.zIndex = finalZ(i); s.el.style.transitionDelay = "0s";
+      if (mode === "single") s.el.classList.toggle("gone", s.flipped);
+    });
+  }
+  function shift(instant) {
+    var x = 0;
+    if (mode === "double") { if (cur === 0) x = pw / 2; else if (cur === maxCur()) x = -pw / 2; }
+    book.style.transitionDuration = instant ? "0s" : "";
+    book.style.transform = "translateX(" + x + "px)";
+  }
+  function pageOf(c) { return mode === "double" ? (c >= maxCur() ? TOTAL : 2 * c + 1) : c + 1; }
+  function curFor(p) { return mode === "double" ? (p % 2 ? (p - 1) / 2 : p / 2) : p - 1; }
+  function label() {
+    var t, w = $("where");
+    if (mode === "double") {
+      if (cur === 0) t = "<b>الغلاف</b>";
+      else if (cur === maxCur()) t = "<b>الخاتمة</b>";
+      else t = "الصفحتان <b>" + ar(2 * cur) + " – " + ar(2 * cur + 1) + "</b> من " + ar(TOTAL);
+    } else {
+      var p = cur + 1;
+      t = p === 1 ? "<b>الغلاف</b>" : p === TOTAL ? "<b>الخاتمة</b>" : "الصفحة <b>" + ar(p) + "</b> من " + ar(TOTAL);
+    }
+    w.innerHTML = t;
+    $("prev").disabled = cur <= 0;
+    $("next").disabled = cur >= maxCur() - (mode === "single" ? 1 : 0);
+  }
+  function next() { apply(cur + 1); hideHint(); }
+  function prev() { apply(cur - 1); hideHint(); }
+  function hideHint() { $("hint").style.opacity = "0"; }
+
+  function relayout(keepPage) {
+    var p = keepPage || pageOf(cur);
+    var m = wantMode();
+    if (m !== mode) { mode = m; cur = 0; build(); apply(curFor(p), true); }
+    else { size(); shift(true); }
+  }
+
+  /* input */
+  var sx = 0, sy = 0, st = 0;
+  stage.addEventListener("pointerdown", function (e) { sx = e.clientX; sy = e.clientY; st = Date.now(); });
+  stage.addEventListener("pointerup", function (e) {
+    if (e.target.closest(".toc")) return;
+    var dx = e.clientX - sx, dy = e.clientY - sy;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) { dx > 0 ? next() : prev(); return; }
+    if (Math.abs(dx) < 10 && Math.abs(dy) < 10 && Date.now() - st < 500) {
+      var r = stage.getBoundingClientRect();
+      (e.clientX - r.left < r.width / 2) ? next() : prev();
+    }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowLeft" || e.key === "PageDown") { e.preventDefault(); next(); }
+    else if (e.key === "ArrowRight" || e.key === "PageUp") { e.preventDefault(); prev(); }
+    else if (e.key === "Home") apply(0);
+    else if (e.key === "End") apply(maxCur());
+    else if (e.key === "Escape") closeToc();
+  });
+  $("next").addEventListener("click", next); $("prev").addEventListener("click", prev);
+
+  function closeToc() { $("toc").hidden = true; $("toc-btn").setAttribute("aria-expanded", "false"); }
+  var toc = $("toc");
+  CHAPTERS.forEach(function (c) {
+    var b = document.createElement("button"); b.type = "button";
+    b.innerHTML = "<em style='font-style:normal'></em><span></span>";
+    b.firstChild.textContent = c[0]; b.lastChild.textContent = ar(c[1]);
+    b.addEventListener("click", function () { apply(curFor(c[1])); closeToc(); hideHint(); });
+    toc.appendChild(b);
+  });
+  $("toc-btn").addEventListener("click", function (e) {
+    e.stopPropagation(); var open = toc.hidden; toc.hidden = !open; this.setAttribute("aria-expanded", String(open));
+  });
+  document.addEventListener("click", function (e) { if (!e.target.closest("#toc") && !e.target.closest("#toc-btn")) closeToc(); });
+  $("fs-btn").addEventListener("click", function () {
+    try {
+      var el = document.documentElement;
+      if (document.fullscreenElement) document.exitFullscreen();
+      else if (el.requestFullscreen) el.requestFullscreen().catch(function () {});
+    } catch (e) {}
+  });
+  var rt = 0;
+  window.addEventListener("resize", function () {
+    clearTimeout(rt);
+    rt = setTimeout(function () {
+      var w = stage.clientWidth, h = stage.clientHeight;
+      if (Math.abs(w - lastW) < 3 && Math.abs(h - lastH) < 50) return;
+      relayout();
+    }, 220);
+  });
+
+  /* inside the home page's overlay, "back" closes it */
+  $("home").addEventListener("click", function (e) { if (location.hash === "#in") { e.preventDefault(); parent.postMessage("close-book", "*"); } });
+
+  /* start */
+  mode = wantMode(); build();
+  var p0 = parseInt(load("fr-cur-" + ver) || "1", 10); if (!(p0 >= 1 && p0 <= TOTAL)) p0 = 1;
+  apply(curFor(p0), true);
+  setTimeout(function () { var h = $("hint"); if (h) h.style.opacity = "0"; }, 6000);
+  window.__book = { apply: apply, next: next, prev: prev, get cur() { return cur; }, get mode() { return mode; } };
+})();
+</script>
+
+</body></html>
